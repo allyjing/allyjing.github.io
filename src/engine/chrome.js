@@ -33,7 +33,10 @@ function button(className, onClick) {
 function buildClock(onCycle) {
   const node = button('chrome chrome--clock', onCycle);
   node.title = chromeCopy.cycleHint;
-  node.innerHTML = '<span class="clock__time"></span><span class="clock__name"></span>';
+  /* The space between the spans is never drawn (the button is a flex row, and the gap
+   * comes from CSS), but it makes the text read "10:05 PM Night" rather than
+   * "10:05 PMNight" when it is copied, read in reader mode, or matched for voice control. */
+  node.innerHTML = '<span class="clock__time"></span> <span class="clock__name"></span>';
   return node;
 }
 
@@ -86,7 +89,9 @@ export function buildChrome({ onCycle }) {
     location.textContent = locationLabel(landmark);
 
     location.setAttribute('aria-label', `${locationLabel(landmark)}. ${chromeCopy.cycleHint}`);
-    clock.setAttribute('aria-label', `${now}, showing ${name}. ${chromeCopy.cycleHint}`);
+    /* Starts with exactly what is on screen ("10:05 PM Night") so a voice-control user
+     * can say what they see (WCAG 2.5.3); ", showing" in the middle broke the match. */
+    clock.setAttribute('aria-label', `${now} ${name}. ${chromeCopy.cycleHint}`);
   }
 
   /* Tick so the displayed time stays true. Every 15s rather than every minute, so

@@ -507,7 +507,7 @@ function fillProject(body, entry) {
   back.addEventListener('click', () => onOpenItem('projects', null));
   body.append(back);
 
-  const header = document.createElement('header');
+  const header = document.createElement('div');
   header.className = 'project__head';
 
   /* No heading here — fill() has put the project's name in the panel title, which is
@@ -754,7 +754,7 @@ function panelIdOf(panel) {
 
 /* The portrait and the two lines beside it. */
 function portraitHeader(portrait) {
-  const header = document.createElement('header');
+  const header = document.createElement('div');
   header.className = 'portrait';
 
   const image = document.createElement('img');

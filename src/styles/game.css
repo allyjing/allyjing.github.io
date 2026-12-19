@@ -16,6 +16,12 @@
    of its own. The width changes in one step, not animated: design.md never animates
    width. */
 .panel__card--game { width: min(680px, calc(96vw - 4.5rem)); }
+/* Keeps the board centred when the window scrolls. Windows (and a Mac set to "always
+   show scrollbars") draws a 15px scrollbar inside the body on Intermediate and Expert,
+   which pushed the board and the bar 8px left of the window's centre. Reserving the
+   same gutter on BOTH edges balances it. On macOS's overlay scrollbars this does
+   nothing at all. */
+.panel__card--game .panel__body { scrollbar-gutter: stable both-edges; }
 /* The third term in each is the board's own height-limited width (see .game__board)
    plus the window's padding, so on a short screen the window shrinks WITH the board
    instead of leaving empty space either side of it. 16/16 and 30/16 are the boards'

@@ -17,7 +17,7 @@ export const site = {
 
 export const contact = {
   // Verbatim, do not paraphrase. The brief supplied `northeatern.edu`, a typo.
-  // ⚠️ Jingwen must confirm this address works before launch (PRD R22).
+  // Jingwen confirmed on 2026-09-13 that this address is correct (see CLAUDE.md).
   email: 'huang.jingwen@northeastern.edu',
   linkedin: 'https://www.linkedin.com/in/allyjing/',
 };
@@ -112,8 +112,12 @@ export const doors = {
    * the data with every other piece of copy. It points RIGHT because the sign stands
    * on the grass to the LEFT of the door (sign x 23, door x 36-41) — asked for
    * directly, *"pointing right"*. Flip it if the sign ever crosses the path. Screen
-   * readers read `ariaLabel` instead, so nobody hears "right arrow". */
-  enter: { label: 'Please enter →', href: '#/interior', ariaLabel: 'Go inside the bakery' },
+   * readers read `ariaLabel` instead, so nobody hears "right arrow".
+   *
+   * `ariaLabel` must CONTAIN the visible words ("Please enter"), WCAG 2.5.3: someone
+   * using voice control says what they see, "click Please enter", and a label of
+   * "Go inside the bakery" gave them nothing to match. */
+  enter: { label: 'Please enter →', href: '#/interior', ariaLabel: 'Please enter the bakery' },
   exit: { label: 'Back outside', href: '#/exterior', ariaLabel: 'Go back outside' },
 };
 
