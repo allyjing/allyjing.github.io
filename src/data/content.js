@@ -267,16 +267,15 @@ export const wholeSizes = '(min-width: 46rem) 40rem, 88vw';
  * site hers.
  */
 
-/* Matches the resume, Resume_JingwenH_Mach.pdf (2026-11-02), and uses its two
- * headings as the groups — asked for directly: the panel should "match the resume".
- * One panel, two groups, because paid and lab work answer a different question from
- * the team and the volunteering (asked for earlier: "add experience and
- * clubs/volunteering together").
+/* Matches the resume, Resume_JingwenH_.pdf (uploaded 2026-12-21, replacing
+ * Resume_JingwenH_Mach.pdf), and uses its headings as the groups — asked for
+ * directly: the panel should "match the resume".
  *
- * Every bullet is hers, verbatim from that resume. CADodile and Arcadium are on the
- * resume under Engineering Experience too, but they have their own pages in Projects,
- * so they are not repeated here. Makers Club and the Oakland Ambassador job were
- * taken off with the old resume. */
+ * Every bullet is hers, verbatim from that resume. Its two Engineering Projects (the
+ * Mechanics of Materials lab and the CADodile dispenser) have their own pages in
+ * Projects, so they are not repeated here. Citrus College and Science Club for Girls
+ * left the site with the 2026-11-02 resume, as Makers Club and the Oakland Ambassador
+ * job did before them. */
 export const panels = {
   experience: {
     title: 'Experience',
@@ -287,46 +286,30 @@ export const panels = {
         label: 'Engineering experience',
         entries: [
           {
-            heading: 'Student Helper (Red Vest)',
+            heading: 'Powertrain Subteam Member — Northeastern Electric Racing',
+            meta: 'Formula SAE Electric · Boston, MA · September 2026 – Present',
+            bullets: [
+              'Produced two 6061 aluminum accumulator-mount tabs, now on the car, that let the battery pack be removed and reinstalled for inspection; programmed 2-setup Fusion 360 CAM and CNC-milled them on a Tormach mill.',
+            ],
+          },
+          {
+            heading: 'Student Helper',
             meta: 'Northeastern College of Engineering Makerspace · Boston, MA · June 2026 – Present',
             bullets: [
-              'Coach 30–45 first-year engineering students daily through cornerstone design projects, diagnosing why builds fail, proposing alternative approaches, and fabricating custom parts to unblock them.',
-              'Lead woodshop workshops on the laser cutter, band saw, drill press, scroll saw, and belt/disc sander.',
-            ],
-          },
-          {
-            heading: 'Tensile and Photoelastic Stress Testing',
-            meta: 'Mechanics of Materials Lab, Northeastern University · Boston, MA · October 2026',
-            bullets: [
-              'Ran unload–reload tensile tests on steel, analyzing force–displacement data in MATLAB to extract modulus, 0.2% offset yield (273 MPa), and ultimate strength within 8% of reference.',
-              'Traced a 78% low modulus to tester compliance by comparing sample and measured stiffness; mapped stress concentrations around a hole and fillets with a polariscope.',
-            ],
-          },
-          {
-            heading: 'Architecture Coursework',
-            meta: 'Citrus College · Glendora, CA · August 2023 – August 2024',
-            bullets: [
-              'GPA: 4.00/4.00; 10 credits transferred to Northeastern.',
-              'Completed Mechanical Drawing, Introduction to Engineering, and Introduction to Maya Practices.',
+              'Troubleshoot electrical wiring faults and Python coding errors in first-year engineering prototypes, supporting 30–45 students daily in the Cornerstone engineering program.',
+              'Delivered 18 hands-on workshops covering safe operation of laser cutters, band saws, drill presses, and sanding equipment; guided students through fabrication workflows in Onshape.',
             ],
           },
         ],
       },
       {
-        label: 'Leadership and activities',
+        label: 'Awards',
         entries: [
           {
-            heading: 'Powertrain Subteam Member — Northeastern Electric Racing',
-            meta: 'Formula SAE Electric · Boston, MA · September 2026 – Present',
+            heading: 'SkillsUSA California State Champion, Automated Manufacturing Technology; National Competitor',
+            meta: '2024',
             bullets: [
-              'Built an Allen wrench organizer for the team bay’s tool drawer as a 3-person onboarding project.',
-            ],
-          },
-          {
-            heading: 'STEM Mentor — Science Club for Girls',
-            meta: 'Amigos School · Cambridge, MA · September 2026 – Present',
-            bullets: [
-              'Deliver 2-hour weekly chemistry and math sessions to a classroom of about 25 K–8 girls.',
+              'Set up and CNC-routed high-density foam parts from drawings to ±0.01 in. within an 8-hour limit as machinist on a 3-person team; programmed the engraving and hole toolpaths in Fusion 360 CAM.',
             ],
           },
         ],
@@ -617,33 +600,39 @@ export const panels = {
         ],
       },
       {
-        slug: 'flywheel-shooter',
-        title: 'Tennis Ball Flywheel Shooter',
-        subtitle: 'Motorised launcher, speed and angle adjustable',
-        year: 'Feb. 2026 – Present',
-        client: 'Self-directed project',
-        tools: 'Onshape · Fusion 360 · CNC router · 3D printing · Raspberry Pi 5 · ESP32 · Python',
-        summary: 'A flywheel launcher for tennis practice. Still being built.',
+        /* Asked for directly, 2026-12-21: "delete the tennis ball fly wheel, instead,
+         * write about the mech of mat lab". It replaces the flywheel in the same slot.
+         *
+         * ⚠️ WHOSE WORDS: every number and claim is from her resume
+         * (Resume_JingwenH_.pdf, 2026-12-21). The sentences around them were WRITTEN
+         * FOR THIS SITE from those bullets, not by her. The last paragraph only explains
+         * her own comparison (two springs in series). Replace with her words when she
+         * has them, and add photos (no `cover` yet, so the card shows the drawn tile). */
+        slug: 'materials-lab',
+        title: 'Tensile and Photoelastic Stress Testing',
+        subtitle: 'Mechanics of Materials Lab',
+        year: '2026',
+        client: 'Northeastern University',
+        tools: 'Tensile testing · MATLAB · polariscope',
+        summary: 'Testing low-carbon steel, and tracking down why its stiffness measured a fifth of what it should.',
         sections: [
           {
-            title: 'What it is',
+            title: 'What I did',
             body: [
-              'A flywheel-based tennis ball launcher designed to shoot tennis balls at adjustable speeds and angles. This project explores the mechanics of flywheel propulsion systems and applies engineering principles to create a functional, portable sports training tool.',
-              'Design and build a motorized flywheel test rig in Onshape and Fusion 360, iterating flywheel geometry and housing tolerances across CNC-routed and 3D-printed revisions.',
-              'Measure fit on each revision and adjust the CAD before re-manufacturing, working toward repeatable launches without a sponsor or assigned mentor.',
-              'Program a Raspberry Pi 5 and ESP32 in Python to command motor speed, sequence firing, and pass commands wirelessly between boards for remote operation.',
+              'I ran an unload–reload tensile test on low-carbon steel and analyzed the data in MATLAB. I also used a polariscope to map the stress concentrations around a hole and a fillet.',
             ],
           },
           {
-            title: 'What is hard',
+            title: 'Results',
             body: [
-              'Key challenges include achieving consistent ball velocity, designing a reliable feeding mechanism, and ensuring the flywheel assembly is balanced to minimize vibration and maximize energy transfer to the ball.',
+              'The steel reached an ultimate strength of 406 MPa, consistent with handbook values for AISI 1018, and a yield strength of 273 MPa.',
             ],
           },
           {
-            title: 'Where it is now',
+            title: 'The modulus that came out low',
             body: [
-              'Work in progress — this project is currently under development. Updates will be shared as the build progresses.',
+              'The apparent elastic modulus measured 41.9 GPa, against roughly 200 GPa expected for steel. I traced the gap to machine compliance by comparing the specimen’s predicted stiffness (EA/L = 54 kN/mm) to the stiffness measured for the whole system (11 kN/mm).',
+              'The testing machine stretches along with the specimen, so the displacement it records includes both. A system about five times softer than the specimen alone makes the steel look about five times less stiff, which is the size of the gap.',
             ],
           },
         ],
@@ -789,11 +778,11 @@ export const panels = {
    *
    * ⚠️ NO SCHOOL. Makers Club, Science Club for Girls, the CADodile team and the
    * Red Vest job were all in here and have been taken out: "i should not be seeing
-   * academic school clubs on there". They are not lost — every one of them already
-   * appears in its proper place:
+   * academic school clubs on there". At the time each one moved to its proper place:
    *
-   *   Makers Club, Science Club for Girls -> Experience, "Clubs and volunteering"
-   *   Student Helper (Red Vest)           -> Experience, "Work"
+   *   Makers Club, Science Club for Girls -> Experience (both have since left the
+   *                                          site with older resumes)
+   *   Student Helper (Red Vest)           -> Experience, now just "Student Helper"
    *   CADodile                            -> Projects
    *
    * Before adding anything here, ask whether it belongs to her coursework, her

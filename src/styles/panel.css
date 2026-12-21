@@ -611,7 +611,10 @@
 
 .showcase {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, 1fr), not 1fr: a plain 1fr column is never narrower than its longest
+     word, so one long project title ("Photoelastic") widened every card past the
+     window's edge on a phone and pushed the Close button off screen. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -943,7 +946,7 @@
  * ========================================================================= */
 
 @media (max-width: 30rem) {
-  .showcase { grid-template-columns: 1fr; }
+  .showcase { grid-template-columns: minmax(0, 1fr); }   /* see .showcase above */
 
   /* One per row means the card can be wide and short instead of tall and narrow,
      so the cover sits beside the text rather than above it and a visitor can see
@@ -957,7 +960,9 @@
     height: auto;
   }
 
-  .showcase__text { flex: 1 1 auto; }
+  /* min-width: 0 lets the text column shrink beside the cover instead of holding
+     out at its longest word (a flex item's default minimum is its content). */
+  .showcase__text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
   /* The facts list stacks: "MADE WITH" beside a long tool string leaves about
      eight characters per line for the value. */

@@ -144,9 +144,11 @@ for (const p of panels) {
      `${p.title}: ${p.entries} entries, ${p.cards} cards, ${p.photos} photos, ${p.chars} chars${p.placeholder?' PLACEHOLDER TEXT':''}`);
 }
 const exp = panels.find(p=>p.id==='experience');
-// The group names follow the resume's headings since 2026-11-03.
-ok('Experience groups work and activities together',
-   exp.groups.length===2 && /Leadership/i.test(exp.groups[1]), exp.groups.join(' | '));
+// The group names follow the resume's headings since 2026-11-03. The 2026-12-21
+// resume has no Leadership section; its second heading is Awards.
+ok('Experience groups follow the resume: engineering experience, then awards',
+   exp.groups.length===2 && /Engineering experience/i.test(exp.groups[0]) && /Awards/i.test(exp.groups[1]),
+   exp.groups.join(' | '));
 
 // --- the About me journal (id 'life')
 await goto('http://localhost:8000/#/interior/life');
@@ -307,12 +309,17 @@ await goto('http://localhost:8000/#/interior/experience');
 await waitFor("document.querySelectorAll('.entrygroup').length===2", {label:'experience groups'});
 const moved = await evaluate(`
   const t=document.getElementById('panel-body').textContent;
-  // Makers Club left with the old resume (2026-11-03); Electric Racing took its place.
-  return {clubs: t.indexOf('Electric Racing')>=0 && t.indexOf('Science Club for Girls')>=0,
-          work: t.indexOf('Red Vest')>=0};
+  // Makers Club left with the 2026-11-03 resume, and Science Club for Girls with the
+  // 2026-12-21 one. The Red Vest job is listed as plain "Student Helper" since then.
+  return {team: t.indexOf('Electric Racing')>=0,
+          work: t.indexOf('Student Helper')>=0 && t.indexOf('Makerspace')>=0,
+          gone: ['Science Club','Citrus College','Tensile'].filter(function(w){return t.indexOf(w)>=0;})};
 `);
-ok('the clubs still live in Experience', moved.clubs);
-ok('the Red Vest job still lives in Experience', moved.work);
+ok('Electric Racing lives in Experience', moved.team);
+ok('the makerspace job still lives in Experience', moved.work);
+// The lab is a PROJECT on the new resume, with its own page, so it is not repeated here.
+ok('nothing left over from the old resume in Experience', moved.gone.length===0,
+   moved.gone.join(', ') || 'clean');
 
 console.log(out.join('\n'));
 close();

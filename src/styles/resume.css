@@ -61,6 +61,15 @@ h1 { font-size: var(--text-2xl); }
   font-size: var(--text-sm);
 }
 
+/* When she can start, under the contact line, as on her resume. Same size as the
+   contact details, in --ink rather than --ink-soft: it is the line a recruiter is
+   looking for. */
+.contact__available {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
 a { color: var(--accent-berry); }          /* 4.65:1 on --surface-wall */
 
 :focus-visible {
@@ -94,6 +103,14 @@ h2 {
   margin-left: auto;              /* stays on the right even when it wraps to its own line */
   color: var(--ink-soft);
   font-size: var(--text-sm);
+}
+/* On anything wider than a phone, keep the place or date on the SAME line as a long
+   heading, as the PDF does: the heading wraps within its own column instead of
+   pushing "Oakland, CA" or "2024" down onto a line by itself. On a phone there is
+   no room for that, so the wrap above still applies. */
+@media (min-width: 40rem) {
+  .entry__row { flex-wrap: nowrap; }
+  .entry__row span { flex: none; white-space: nowrap; }
 }
 .entry__line { margin: 0 0 var(--space-1); }
 .entry .entry__row + ul { margin-top: var(--space-2); }

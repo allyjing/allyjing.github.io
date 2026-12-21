@@ -310,17 +310,28 @@ and browser tabs legibly, and the 324px dance-group photo is too small to serve.
 
 ### The resume source
 
-**`~/JB applications/Resume_JingwenH_Mach.pdf` (2026-11-02, the Harvard template) is the
-current resume**, chosen by her over `Resume_JingwenH_.pdf` on 2026-11-03. It drives
-`resume.html` (same sections, same order, place and dates right-aligned as on the
-template) and the Experience panel, both verbatim. Asked for directly, the Experience
-panel MATCHES it: the Oakland Ambassador job and Makers Club left with the old resume, and
-Electric Racing, the Mechanics of Materials lab and Citrus College came in. CADodile and
-Arcadium are on the resume but stay in Projects rather than Experience. Its phone number
-is never copied in — the repo is public.
+**`Resume_JingwenH_.pdf`, uploaded 2026-12-21, is the current resume.** It replaces
+`Resume_JingwenH_Mach.pdf` (2026-11-02). It drives `resume.html` (same sections, same
+order, verbatim; her `|` separators become commas) and the Experience panel, which
+MATCHES it — asked for directly. Its phone number is never copied in: the repo is
+public, and the PDF itself is not committed for the same reason.
 
-⚠️ **The CADodile and flywheel project pages still carry bullets from the OLD resume**
-(`Resume_JingwenH.pdf`, 2026-10-01). They were not changed with this update.
+What the 2026-12-21 resume changed on the site:
+
+- **Experience** is now two groups, *Engineering experience* (Electric Racing,
+  Makerspace "Student Helper" — no longer "Red Vest") and *Awards* (SkillsUSA). There
+  is no Leadership section any more. Citrus College and Science Club for Girls left
+  the site with it.
+- **The Mechanics of Materials lab is a PROJECT now** (`materials-lab`), as it is on
+  the resume, and is not repeated in Experience. It REPLACED the Tennis Ball Flywheel
+  Shooter, which was deleted — asked for directly: *"delete the tennis ball fly wheel,
+  instead, write about the mech of mat lab"*. ⚠️ Its prose was written for the site
+  from her resume bullets, not by her, and it has no photos yet.
+- `resume.html` shows her availability line under the contact details.
+
+⚠️ **Arcadium is no longer on the resume** but its project page stays — nobody asked
+to remove it. **The CADodile page still carries older bullets** that differ in detail
+from the new resume (e.g. "about 30 fifth graders" vs "35 student players").
 
 ### Which words on this site are whose
 
