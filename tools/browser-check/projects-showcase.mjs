@@ -22,11 +22,15 @@ const idx = await evaluate(`
 `);
 ok('five project cards', idx.n===5, idx.ids.join(' '));
 ok('each card says what it opens', idx.labelled);
-ok('four cards carry a real cover photo', idx.covers===4, String(idx.covers));
+/* Since 2026-12-21 every project has a cover (the materials lab took the flywheel's
+ * slot, with photos). A card WITHOUT one must still get the drawn tile, so: every
+ * card is either a decoded photo or a "No photos yet" tile, and nothing else. */
+ok('every card carries a cover photo or the drawn tile',
+   idx.covers + idx.placeholders.length===idx.n, `${idx.covers} photos, ${idx.placeholders.length} tiles`);
 ok('cover photos decoded', idx.coverDecoded);
 ok('photo-less cards say so, not a letter',
-   idx.placeholders.length===1 && idx.placeholders.every(t=>t==='No photos yet'),
-   idx.placeholders.join(' | '));
+   idx.placeholders.every(t=>t==='No photos yet'),
+   idx.placeholders.join(' | ') || 'no photo-less cards right now');
 ok('cards in a row are the same height', idx.equalHeights);
 ok('panel titled Projects on the index', idx.title==='Projects', idx.title);
 

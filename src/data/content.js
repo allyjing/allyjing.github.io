@@ -280,7 +280,8 @@ export const panels = {
   experience: {
     title: 'Experience',
     kind: 'entries',
-    intro: 'Where I work, test, build, and volunteer.',
+    // Hers, minus "and volunteer": nothing on the 2026-12-21 resume is volunteering.
+    intro: 'Where I work, test, and build.',
     groups: [
       {
         label: 'Engineering experience',
@@ -600,39 +601,96 @@ export const panels = {
         ],
       },
       {
-        /* Asked for directly, 2026-12-21: "delete the tennis ball fly wheel, instead,
-         * write about the mech of mat lab". It replaces the flywheel in the same slot.
+        /* The Mechanics of Materials lab, ME 2356, fall 2026. Asked for 2026-12-21:
+         * first "delete the tennis ball fly wheel, instead, write about the mech of
+         * mat lab", then she supplied all three lab reports and chose, when asked:
+         * ONE page for all three labs; FIGURES ONLY, never the report PDFs (they name
+         * her teammates, TA and instructor); credit "a four-person team" with NO names.
          *
-         * ⚠️ WHOSE WORDS: every number and claim is from her resume
-         * (Resume_JingwenH_.pdf, 2026-12-21). The sentences around them were WRITTEN
-         * FOR THIS SITE from those bullets, not by her. The last paragraph only explains
-         * her own comparison (two springs in series). Replace with her words when she
-         * has them, and add photos (no `cover` yet, so the card shows the drawn tile). */
+         * ⚠️ WHOSE WORDS: every number is from the reports and was checked against
+         * them (Lab 1 tables 4-5 and appendix, Lab 2 tables 2, 4, 6, Lab 3 tables 3-4).
+         * The sentences were WRITTEN FOR THIS SITE, not by her. The MATLAB code in all
+         * three reports was generated with Claude (each appendix says so), so the page
+         * says the data was "analyzed in MATLAB" and never that she wrote the code.
+         *
+         * The figures are cut straight out of the report PDFs: her team's plots and
+         * photographs. The two textbook illustrations in Lab 1 are NOT used. */
         slug: 'materials-lab',
-        title: 'Tensile and Photoelastic Stress Testing',
-        subtitle: 'Mechanics of Materials Lab',
+        title: 'Mechanics of Materials Lab',
+        subtitle: 'Tension, torsion, and bending tests',
         year: '2026',
-        client: 'Northeastern University',
-        tools: 'Tensile testing · MATLAB · polariscope',
-        summary: 'Testing low-carbon steel, and tracking down why its stiffness measured a fifth of what it should.',
+        client: 'Northeastern University · ME 2356',
+        tools: 'Instron 5582 · Instron MicroTorsion · manual testers · polariscope · MATLAB',
+        summary: 'Tension, torsion, and bending tests on steel, aluminum, and brass, analyzed in MATLAB.',
+        cover: 'lab-polariscope-hole',
         sections: [
           {
-            title: 'What I did',
+            title: 'Overview',
             body: [
-              'I ran an unload–reload tensile test on low-carbon steel and analyzed the data in MATLAB. I also used a polariscope to map the stress concentrations around a hole and a fillet.',
+              'Three labs for ME 2356, Laboratory for Mechanics of Materials, in fall 2026, each written up as a formal report by a four-person team. Every lab had three experiments. We analyzed the data in MATLAB and compared each result with theory or handbook values.',
             ],
           },
           {
-            title: 'Results',
+            title: 'Lab 1: tensile testing, unloading and reloading',
             body: [
-              'The steel reached an ultimate strength of 406 MPa, consistent with handbook values for AISI 1018, and a yield strength of 273 MPa.',
+              'On a hand-cranked tester, we loaded a threaded steel specimen past yield, unloaded it, and reloaded it until it broke. It reached an ultimate strength of 406 MPa, consistent with handbook values for AISI 1018 steel, and a 0.2% offset yield strength of 273 MPa.',
+              'The apparent modulus was 41.9 GPa, against about 200 GPa for steel. The tester measures the motion of its crosshead, so its reading includes the frame, the threads and the load cell as well as the specimen. The specimen’s predicted stiffness (EA/L) was 54 kN/mm, but the whole system measured 11 kN/mm, which puts the machine at about 14 kN/mm. Most of the elastic stretch came from the machine.',
+              'On reloading, the curve stayed straight until about the stress where unloading had started, then rejoined the original curve. The first cycle had strain-hardened the sample.',
+              'A second test, on an Instron 5582 with an extensometer clipped to an aluminum rod, gave a modulus of 70.1 GPa, a yield strength of 200.5 MPa and an ultimate strength of 221 MPa.',
+            ],
+            photos: [
+              { slug: 'lab-steel-stress-strain', width: 1600, height: 1013,
+                alt: 'Engineering stress against engineering strain for the steel specimen: a steep rise with the unload and reload near 1% strain, a long climb to the ultimate strength of 406 MPa near 19% strain, and fracture near 28%. Yield is marked at 273 MPa.',
+                caption: 'Stress–strain curve for the steel, from the hand-cranked tester.' },
+              { slug: 'lab-steel-reload', width: 1600, height: 1098,
+                alt: 'The first 2.5% of strain enlarged: the initial loading line, the reloading line starting near 0.6% strain, the dashed 0.2% offset line, and the yield point at 273.1 MPa. The fitted moduli are 41.9 GPa for loading and 48.1 GPa for reloading.',
+                caption: 'The unload–reload cycle, with both modulus fits and the 0.2% offset line.' },
             ],
           },
           {
-            title: 'The modulus that came out low',
+            title: 'Lab 1: photoelasticity',
             body: [
-              'The apparent elastic modulus measured 41.9 GPa, against roughly 200 GPa expected for steel. I traced the gap to machine compliance by comparing the specimen’s predicted stiffness (EA/L = 54 kN/mm) to the stiffness measured for the whole system (11 kN/mm).',
-              'The testing machine stretches along with the specimen, so the displacement it records includes both. A system about five times softer than the specimen alone makes the steel look about five times less stiff, which is the size of the gap.',
+              'Under a polariscope, bands of color show where stress concentrates. We compressed a plate with a hole and a filleted “dogbone” sample. The bands gathered beside the hole and in the dogbone’s narrow section, as theory predicts, though the plate also showed stress along its outer edges that theory does not.',
+            ],
+            photos: [
+              { slug: 'lab-polariscope-hole', width: 900, height: 1600,
+                alt: 'A clear plastic plate with a hole, compressed under a threaded loading foot and seen through a polariscope. Green, pink and purple bands crowd around the hole and down the edges, outlined in blue marker.',
+                caption: 'The plate with a hole at maximum load. Our team drew the blue outlines to mark the high-stress regions.' },
+              { slug: 'lab-polariscope-dogbone', width: 900, height: 1600,
+                alt: 'The filleted dogbone sample under a polariscope at maximum load, with colored bands in its narrow middle section, outlined in blue marker. A hand holds the polarizing filter in front of it.',
+                caption: 'The dogbone sample at maximum load.' },
+            ],
+          },
+          {
+            title: 'Lab 2: torsion and Poisson’s ratio',
+            body: [
+              'We twisted a brass rod to failure on an Instron MicroTorsion tester. Its shear modulus came out at 34.6 GPa, about 6.5% below the reference for C36000 brass. The alloy was not given, so we assumed that one. The rod broke on a flat plane across its axis after about 530° of twist, and the straight line drawn along it beforehand had wound into a helix, both signs of a ductile failure.',
+              'A manual torsion test on aluminum, loaded, reversed and reloaded, showed the Bauschinger effect. After the forward loading, the aluminum yielded in reverse at only 23% of its forward yield strength.',
+              'Compressing cork and stretching rubber gave Poisson’s ratios of 0.065 and 0.284. Cork’s is close to its reference of about 0. Rubber’s is well under its reference of about 0.5, partly because it was stretched about 40%, beyond what small-strain theory covers.',
+            ],
+            photos: [
+              { slug: 'lab-brass-torsion', width: 1600, height: 975,
+                alt: 'Shear stress against shear strain for the brass rod: a steep elastic rise, yield near 265 MPa, a slow climb to 365 MPa, then a sharp drop at fracture. A dashed curve shows the Nadai-corrected stress, which peaks lower, near 274 MPa. An inset enlarges the elastic region.',
+                caption: 'Shear stress–strain curve for the brass, with the Nadai-corrected stress dashed.' },
+              { slug: 'lab-brass-specimen', width: 1600, height: 1503,
+                alt: 'The brass rod in the torsion tester’s grips after testing. The black line drawn straight along it beforehand now spirals around it.',
+                caption: 'The brass rod after testing. The straight line drawn on it has twisted into a helix.' },
+              { slug: 'lab-aluminum-hysteresis', width: 1600, height: 1182,
+                alt: 'Shear stress against shear strain for the aluminum rod in the manual torsion test: initial loading to a first yield of 306 MPa, unloading and reverse loading to a second yield of minus 72 MPa, and reloading that closes the loop. Fitted shear moduli of 66.0 and 46.9 GPa are marked.',
+                caption: 'The hysteresis loop from loading, reversing and reloading the aluminum.' },
+            ],
+          },
+          {
+            title: 'Lab 3: bending and buckling',
+            body: [
+              'On a beam-deflection rig, we loaded an overhanging steel beam with one end pinned, then with it clamped. Clamped, the measured deflections were within 4% and 2% of beam theory. Pinned, they were 33% off, and the support reactions did not add up to the applied load, which points to a calibration error in the load cells.',
+              'In Euler buckling tests, a steel column with one end clamped held 630 N, against 266 N with both ends pinned. That is the order Euler predicts, but both buckled at about half the ideal load. The report puts this down to imperfect columns, misalignment, and judging the moment of buckling by eye.',
+              'In the three-point bending test, the bar’s full length was recorded in place of the distance between the supports, which inflated the calculated modulus to 491 GPa, against 200 GPa for steel.',
+            ],
+            photos: [
+              { slug: 'lab-beam-deflection', width: 1600, height: 1299,
+                alt: 'Two plots against distance from support A for the overhanging steel beam. Top: deflection, with theory as lines and measurements as markers, for the pinned and the clamped beam. Bottom: the bending moment for both.',
+                caption: 'Beam theory (lines) against our measurements (markers), pinned and clamped.' },
             ],
           },
         ],

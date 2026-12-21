@@ -325,13 +325,27 @@ What the 2026-12-21 resume changed on the site:
 - **The Mechanics of Materials lab is a PROJECT now** (`materials-lab`), as it is on
   the resume, and is not repeated in Experience. It REPLACED the Tennis Ball Flywheel
   Shooter, which was deleted — asked for directly: *"delete the tennis ball fly wheel,
-  instead, write about the mech of mat lab"*. ⚠️ Its prose was written for the site
-  from her resume bullets, not by her, and it has no photos yet.
+  instead, write about the mech of mat lab"*. She then supplied all three ME 2356 lab
+  reports and chose, when asked (2026-12-21):
+  - **one page for all three labs** (tension, torsion, bending), Lab 1 first because it
+    is the one on the resume;
+  - **figures only — never publish the report PDFs.** They name her teammates, TA and
+    instructor. The `lab-*` photos were cut out of the PDFs; Lab 1's two textbook
+    illustrations are copyrighted and are not used;
+  - **credit "a four-person team", no names.**
+
+  ⚠️ The page's prose was written for the site from the reports, not by her; every
+  number was checked against them. **The reports' MATLAB code was generated with
+  Claude** (each appendix says so), so the site says "analyzed in MATLAB" and must
+  never say she wrote the code. Lab 3's bending modulus (491 GPa, from recording the
+  bar's full length instead of the support span) is stated plainly on the page.
 - `resume.html` shows her availability line under the contact details.
 
-⚠️ **Arcadium is no longer on the resume** but its project page stays — nobody asked
-to remove it. **The CADodile page still carries older bullets** that differ in detail
-from the new resume (e.g. "about 30 fifth graders" vs "35 student players").
+⚠️ **Arcadium, CNC Chair and Peachy Sweets are not on the resume but stay in
+Projects** — she chose that on 2026-12-21. Otherwise "everything matches the resume".
+⚠️ The CADodile wheel caption says Fusion 360 because the screenshot IS Fusion 360;
+the resume says the dispenser was designed in SolidWorks. Do not "fix" the caption to
+SolidWorks without asking her — it would make the alt text false.
 
 ### Which words on this site are whose
 

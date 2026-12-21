@@ -56,7 +56,9 @@ const insides = [
   ['projects', `{
     showcaseCard: cs(document.querySelector('.showcase__card')).backgroundColor,
     showcaseCardBorder: cs(document.querySelector('.showcase__card')).borderTopColor,
-    showcaseNoCover: cs(document.querySelector('.showcase__cover--none')).backgroundColor,
+    // Only while some project has no photos (none does since 2026-12-21).
+    showcaseNoCover: document.querySelector('.showcase__cover--none')
+      ? cs(document.querySelector('.showcase__cover--none')).backgroundColor : 'no tile',
   }`],
   ['photography', `{
     thumbBg: cs(document.querySelector('.gallery__open')).backgroundColor,
